@@ -1,0 +1,17 @@
+service: hello-serverless
+
+provider:
+  name: aws
+  runtime: java17
+  region: us-east-1
+
+package:
+  artifact: target/hello-serverless-dev.jar
+
+functions:
+  hello:
+    handler: com.example.helloserverless.Handler
+    events:
+      - http:
+          path: hello
+          method: get
